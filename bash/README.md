@@ -10,6 +10,7 @@
 - [Bash Quick Guide and examples](#bash-quick-guide-and-examples)
   - [Table of Contents](#table-of-contents)
   - [Learn bash always google](#learn-bash-always-google)
+  - [set -euo pipefail](#set--euo-pipefail)
   - [Muliple ssh sessions or new tab at ubuntu](#muliple-ssh-sessions-or-new-tab-at-ubuntu)
   - [The ubuntu \& linux os mental map (windows users)](#the-ubuntu--linux-os-mental-map-windows-users)
   - [Linux Philosophy](#linux-philosophy)
@@ -101,6 +102,13 @@
 ## Learn bash always google
 
 ![learn bash2](https://github.com/spawnmarvel/todo-and-current/blob/main/bash/images__and_pdf/learn_bash2.jpg)
+
+
+## set -euo pipefail
+
+set -euo pipefail is a common Bash command placed at the top of shell scripts to enable "strict mode," causing the script to fail fast and loudly when an error occurs rather than continuing with broken state.
+
+https://medium.com/@betashorts1998/understanding-bash-pipelines-and-set-o-pipefail-ba7e06ffb684
 
 ## Muliple ssh sessions or new tab at ubuntu
 
