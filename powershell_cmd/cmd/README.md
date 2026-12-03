@@ -20,8 +20,9 @@
 
 robocopy src dest /e
 
-
+REM This is a standard comment
 REM Robocopy (just file structure)
+
 robocopy C:\tmp C:\temp2 /e /xf *
 
 
@@ -85,9 +86,10 @@ robocopy M:\my_folder D:\myfolder  /e /xf *
 ## robocopy revert all MIR
 
 
-```ps1
-# Example revert files
-# Assuming you have already copied the new files and folders, then the st account has the new content:
+```cmd
+REM Example revert files
+REM Assuming you have already copied the new files and folders, then the st account has the new content:
+
 c:\temp3\stacc1>dir
 file1.txt
 file2.txt
@@ -96,17 +98,13 @@ file4.txt
 folder1
 folder2
 
-# And the server that is not upgraded yet has the old content
+REM And the server that is not upgraded yet has the old content
+
 c:\temp3\dir1>dir
 file1.txt
 file2.txt
 file3.txt
 folder1
-
-
-# Then you can copy from old and not updated server
-# /MIR (mirror) is equivalent to /E /PURGE:- Copies all files and subdirectories, including empty ones.
-# - Deletes files and directories in the destination that no longer exist in the source.
 
 robocopy dir1 stacc1 /MIR
 
@@ -118,6 +116,11 @@ file3.txt
 folder1
 
 ```
+
+Then you can copy from old and not updated server
+
+* /MIR (mirror) is equivalent to /E /PURGE:- Copies all files and subdirectories, including empty ones.
+* Deletes files and directories in the destination that no longer exist in the source.
 ### Reg service / sc create
 
 
