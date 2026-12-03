@@ -1,11 +1,14 @@
 # CMD quick guide
 
+# Table of Contents all headers
+
+- [Commands](#commands)
 
 # Commands
 
 
 
-## robocopy
+## robocopy file structure or all files and folders
 
 ```cmd
 
@@ -21,7 +24,6 @@ robocopy C:\ProgramData\BTech\B1PE\Files\Templates \\s789weVWMYMWBYBW.file.core.
 
 REM Robocopy (files and folders, security and log file)
 Robocopy "c:\Program Files (x86)\folder\folder2" "c:\Program Files (x86)\folder\folder2" /e /r:1 /w:5 /sec /secfix /timfix /log:"c:\Program Files (x86)\folder\folder2\robo_log.log" /np
-
 
 
 ```
@@ -74,6 +76,42 @@ Example robocopy now,  source is remote M mapped, destination is local D
 robocopy M:\my_folder D:\myfolder  /e /xf *
 ```
 
+## robocopy revert all MIR
+
+
+```ps1
+# Example revert files
+# Assuming you have already copied the new files and folders, then the st account has the new content:
+c:\temp3\stacc1>dir
+file1.txt
+file2.txt
+file3.txt
+file4.txt
+folder1
+folder2
+
+# And the server that is not upgraded yet has the old content
+c:\temp3\dir1>dir
+file1.txt
+file2.txt
+file3.txt
+folder1
+
+
+# Then you can copy from old and not updated server
+# /MIR (mirror) is equivalent to /E /PURGE:- Copies all files and subdirectories, including empty ones.
+# - Deletes files and directories in the destination that no longer exist in the source.
+
+robocopy dir1 stacc1 /MIR
+
+# And you are back
+c:\temp3\stacc1>dir
+file1.txt
+file2.txt
+file3.txt
+folder1
+
+```
 ### Reg service / sc create
 
 
