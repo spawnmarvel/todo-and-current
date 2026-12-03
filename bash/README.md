@@ -83,6 +83,7 @@
       - [5. Where Cached Files Are Stored and disk usage](#5-where-cached-files-are-stored-and-disk-usage)
     - [15. B Install zabbix proxy offline](#15-b-install-zabbix-proxy-offline)
     - [15. C Install zabbix-agent2 on zabbix proxy offline](#15-c-install-zabbix-agent2-on-zabbix-proxy-offline)
+    - [mv vs cp for 2 services and 1 cert](#mv-vs-cp-for-2-services-and-1-cert)
   - [Troubleshooting](#troubleshooting)
     - [Disk, Big Files, and Journalctl](#disk-big-files-and-journalctl)
     - [Production Server Down](#production-server-down)
@@ -1695,6 +1696,20 @@ sudo tail -n 20 /var/log/zabbix/zabbix_agent2.log
 ```
 
 ---
+
+### mv vs cp for 2 services and 1 cert
+
+Since you use mv and/or cp, the safest practice is to include ownership and permissions as part of your renewal procedure.
+The behavior differs slightly:
+
+* mv within the same filesystem generally preserves ownership and permissions of the file being moved.
+* cp creates a new file, which will typically be owned by the user performing the copy (or root if using sudo) and get default permissions based on the system's umask.
+  
+
+The better solution is to let both services share access via a common Unix group.
+
+
+
 
 ## Troubleshooting
 
