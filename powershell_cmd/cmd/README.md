@@ -2,9 +2,15 @@
 
 # Table of Contents all headers
 
-- [Commands](#commands)
+- [CMD quick guide](#cmd-quick-guide)
+- [Table of Contents all headers](#table-of-contents-all-headers)
+  - [Commands](#commands)
+  - [robocopy file structure or all files and folders](#robocopy-file-structure-or-all-files-and-folders)
+    - [robocopy error](#robocopy-error)
+  - [robocopy revert all MIR](#robocopy-revert-all-mir)
+    - [Reg service / sc create](#reg-service--sc-create)
 
-# Commands
+## Commands
 
 
 
