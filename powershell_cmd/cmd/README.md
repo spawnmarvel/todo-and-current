@@ -172,6 +172,43 @@ Then you can copy from old and not updated server
 
 * /MIR (mirror) is equivalent to /E /PURGE:- Copies all files and subdirectories, including empty ones.
 * Deletes files and directories in the destination that no longer exist in the source.
+
+
+Result
+
+
+```console
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : torsdag 3. desember 2026 14:21:02
+   Source : c:\temp3\dir1\
+     Dest : c:\temp3\stacc1\
+
+    Files : *.*
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+                           3    c:\temp3\dir1\
+        *EXTRA Dir        -1    c:\temp3\stacc1\folder1 - Copy\
+          *EXTRA File                  0        file3 - Copy (2).txt
+          *EXTRA File                  0        file3 - Copy.txt
+                           0    c:\temp3\dir1\folder1\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         1
+   Files :         3         0         3         0         0         2
+   Bytes :         0         0         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : torsdag 3. desember 2026 14:21:02
+
+```
+
 ### Reg service / sc create
 
 
