@@ -1699,6 +1699,25 @@ sudo tail -n 20 /var/log/zabbix/zabbix_agent2.log
 
 ### mv vs cp for 2 services and 1 cert
 
+
+```bash
+
+# create dir
+azureuser@ansiblectr01:/usr/local/share$ sudo mkdir op
+
+# ET phone home
+cd ~
+
+# copy with just path
+cp zabbix_agent-7.0.32-windows-amd64-openssl.msi /usr/local/share/op/
+
+# ET is home
+cd /us/local/share/op
+
+# ET is happy
+ls
+zabbix_agent-7.0.32-windows-amd64-openssl.msi
+```
 Since you use mv and/or cp, the safest practice is to include ownership and permissions as part of your renewal procedure.
 The behavior differs slightly:
 
@@ -1706,7 +1725,64 @@ The behavior differs slightly:
 * cp creates a new file, which will typically be owned by the user performing the copy (or root if using sudo) and get default permissions based on the system's umask.
   
 
-The better solution is to let both services share access via a common Unix group.
+The better solution is to let both services share access via a common Unix group, but we still have to sett file / group permission everytime.
+
+Pain, I tell you, use a share.
+
+Example loki grafana
+
+```bash
+
+# current
+/usr/local/share/op/
+├── appvm02.lima.net.csr
+├── appvm02.lima.net.key
+└── appvm02.lima.net.pem
+
+
+appvm02.lima.net
+
+
+# before run openssl, rename certs in /usr/local/share/op/
+cd /usr/local/share/op/
+mv appvm02.lima.net.csr appvm02.lima.net.csr_2025
+mv appvm02.lima.net.key appvm02.lima.net.key_2025
+mv appvm02.lima.net.pem appvm02.lima.net.pem_2025
+
+openssl req -new -newkey rsa:2048 -nodes -keyout appvm02.lima.net.key -out appvm02.lima.net.csr
+
+No 
+# enter
+# enter
+# Lima ASA
+# Lima Light CA
+  appvm02.lima.net
+# enter no mail
+# enter no password
+# enter no optional company name
+
+
+# sudo cp /usr/local/share/op/appvm02.lima.net.pem /etc/grafana/
+# sudo cp /usr/local/share/op/appvm02.lima.net.key /etc/grafana/
+
+sudo cp /usr/local/share/op/appvm02.lima.net.pem /etc/loki/certs/
+sudo cp /usr/local/share/op/appvm02.lima.net.key /etc/loki/certs/
+
+
+# sudo systemctl restart grafana-server
+sudo systemctl restart loki
+
+# visit loki and verify new cert
+
+https://appvm02.lima.net:3100/ready
+
+https://appvm02.lima.net:3100/loki/api/v1/status/buildinfo
+
+# visist grafana
+# https://appvm02.lima.net:3000/
+
+# remove old key when the new works
+```
 
 
 
