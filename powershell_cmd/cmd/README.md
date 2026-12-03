@@ -85,6 +85,57 @@ robocopy M:\my_folder D:\myfolder  /e /xf *
 
 ## robocopy revert all MIR
 
+Assume c:\temp3\dir1> has old files/folders and some equal files/folders, assume c:\temp3\stacc1> has equal files/folders and new files/folders
+
+
+Test first, Assuming your current directory is C:\temp3, you can run:
+
+
+```cmd
+
+robocopy dir1 stacc1 /MIR /L
+
+```
+
+This output indicates that, if you remove /L and run the command, Robocopy will delete the extra items but will not copy any files.
+Specifically:
+
+```console
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+
+  Started : torsdag 3. desember 2026 14:18:29
+   Source : c:\temp3\dir1\
+     Dest : c:\temp3\stacc1\
+
+    Files : *.*
+
+  Options : *.* /L /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+
+                           3    c:\temp3\dir1\
+        *EXTRA Dir        -1    c:\temp3\stacc1\folder1 - Copy\
+          *EXTRA File                  0        file3 - Copy (2).txt
+          *EXTRA File                  0        file3 - Copy.txt
+                           0    c:\temp3\dir1\folder1\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         1
+   Files :         3         0         3         0         0         2
+   Bytes :         0         0         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : torsdag 3. desember 2026 14:18:29
+
+```
+
+
+
+Here is the run example:
 
 ```cmd
 REM Example revert files
