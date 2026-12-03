@@ -83,7 +83,7 @@
       - [5. Where Cached Files Are Stored and disk usage](#5-where-cached-files-are-stored-and-disk-usage)
     - [15. B Install zabbix proxy offline](#15-b-install-zabbix-proxy-offline)
     - [15. C Install zabbix-agent2 on zabbix proxy offline](#15-c-install-zabbix-agent2-on-zabbix-proxy-offline)
-    - [mv vs cp for 2 services and 1 cert](#mv-vs-cp-for-2-services-and-1-cert)
+    - [16. mv vs cp for 2 services and 1 cert](#16-mv-vs-cp-for-2-services-and-1-cert)
   - [Troubleshooting](#troubleshooting)
     - [Disk, Big Files, and Journalctl](#disk-big-files-and-journalctl)
     - [Production Server Down](#production-server-down)
@@ -1697,7 +1697,7 @@ sudo tail -n 20 /var/log/zabbix/zabbix_agent2.log
 
 ---
 
-### mv vs cp for 2 services and 1 cert
+### 16. mv vs cp for 2 services and 1 cert
 
 
 ```bash
@@ -1762,8 +1762,18 @@ No
 # enter no optional company name
 
 
+# assuming /etc/grafana/grafana.ini
+# cd /etc/grafana
+# sudo grep 'cert_key' grafana.ini
+# sudo grep 'cert_file' grafana.ini
+
 # sudo cp /usr/local/share/op/appvm02.lima.net.pem /etc/grafana/
 # sudo cp /usr/local/share/op/appvm02.lima.net.key /etc/grafana/
+
+# assuming /etc/loki/config.yml
+# cd etc/loki
+# sudo grep 'cert_file' config.yml
+# sudo grep 'key_file' config.yml
 
 sudo cp /usr/local/share/op/appvm02.lima.net.pem /etc/loki/certs/
 sudo cp /usr/local/share/op/appvm02.lima.net.key /etc/loki/certs/
