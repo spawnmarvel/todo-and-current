@@ -83,7 +83,7 @@
       - [5. Where Cached Files Are Stored and disk usage](#5-where-cached-files-are-stored-and-disk-usage)
     - [15. B Install zabbix proxy offline](#15-b-install-zabbix-proxy-offline)
     - [15. C Install zabbix-agent2 on zabbix proxy offline](#15-c-install-zabbix-agent2-on-zabbix-proxy-offline)
-    - [16. mv vs cp for 2 services and 1 cert](#16-mv-vs-cp-for-2-services-and-1-cert)
+    - [16. mv vs cp for 2 services and 1 cert (grafana and loki)](#16-mv-vs-cp-for-2-services-and-1-cert-grafana-and-loki)
   - [Troubleshooting](#troubleshooting)
     - [Disk, Big Files, and Journalctl](#disk-big-files-and-journalctl)
     - [Production Server Down](#production-server-down)
@@ -1697,7 +1697,7 @@ sudo tail -n 20 /var/log/zabbix/zabbix_agent2.log
 
 ---
 
-### 16. mv vs cp for 2 services and 1 cert
+### 16. mv vs cp for 2 services and 1 cert (grafana and loki)
 
 
 ```bash
@@ -1725,6 +1725,36 @@ The behavior differs slightly:
 * cp creates a new file, which will typically be owned by the user performing the copy (or root if using sudo) and get default permissions based on the system's umask.
   
 
+If you use mv on the same filesystem (for example, moving a file from one directory to another on the same disk), it preserves:
+- Ownership
+- Group
+- Permissions (mode)
+- Timestamps
+- ACLs (if present)
+
+This is because mv simply renames the file; it doesn't create a new one.
+
+By default, cp creates a new file in the destination.
+Typically:
+
+- File contents are copied.
+- The destination file gets new ownership (usually the user running cp, e.g. root if using sudo).- Permissions are based on the source file and the system umask.- Timestamps are updated unless you ask to preserve them.
+
+
+
+
+Check permissions
+
+
+```bash
+sudo -u loki test -r /etc/loki/certs//appvm02.lima.net.key && echo "Loki can read"
+sudo -u grafana test -r /etc/grafana/appvm02.lima.net.key && echo "Grafana can read"
+
+# To check for ACLs (if they are in use):
+getfacl /etc/grafana/appvm02.lima.net.key
+getfacl /etc/loki/certs//appvm02.lima.net.key
+
+```
 The better solution is to let both services share access via a common Unix group, but we still have to sett file / group permission everytime.
 
 Pain, I tell you, use a share.
@@ -1774,6 +1804,8 @@ No
 # cd etc/loki
 # sudo grep 'cert_file' config.yml
 # sudo grep 'key_file' config.yml
+
+mv keeps permission
 
 sudo cp /usr/local/share/op/appvm02.lima.net.pem /etc/loki/certs/
 sudo cp /usr/local/share/op/appvm02.lima.net.key /etc/loki/certs/
