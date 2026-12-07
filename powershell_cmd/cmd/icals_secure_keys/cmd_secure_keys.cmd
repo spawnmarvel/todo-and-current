@@ -52,12 +52,12 @@ icacls "C:\op\ssl"
 :: Expected result:
 :: - NT AUTHORITY\SYSTEM has Full Control.
 :: - BUILTIN\Administrators has Full Control.
-:: - Users and Authenticated Users will no longer have access.
-:: - SYSTEM and BUILTIN\Administrators will retain Full Control.
 
 :: - C:\op\ssl will grant access only to SYSTEM and BUILTIN\Administrators.
+
+:: Notes:
 :: - Existing folders such as 2024, 2025, and 2026 will be updated because of /T.
-:: - Any new folders created under C:\op\ssl will automatically inherit those same permissions.
+:: - Any new folders created under C:\op\ssl will automatically inherit the same permissions.
 
 :: Application notes:
 :: - IIS uses certificates imported into the Windows Certificate Store.
