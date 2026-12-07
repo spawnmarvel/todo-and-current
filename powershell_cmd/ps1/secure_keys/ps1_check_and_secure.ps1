@@ -7,7 +7,7 @@
 # - Sets owner to BUILTIN\Administrators
 # - Applies recursively to existing files and folders
 
-$targetPath = "C:\ssl_test2\ssl\2026"
+$targetPath = "C:\op\ssl\2026"
 
 if (!(Test-Path -LiteralPath $targetPath)) {
     throw "Folder not found: $targetPath"
