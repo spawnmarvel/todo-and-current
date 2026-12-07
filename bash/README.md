@@ -454,7 +454,21 @@ tar -xvzf archive.tar.gz
 # View permissions
 ls -l file.txt
 ls -ld directory/
-stat -c '"'"'%a'"'"' file.txt               # Numeric format
+stat file.txt               # Numeric format
+
+# example
+stat inventory/hosts_azure.ini
+File: inventory/hosts_azure.ini
+Size: 1096            Blocks: 8          IO Block: 4096   regular file
+Device: 8,1     Inode: 502157      Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/azureuser)   Gid: ( 1000/azureuser)
+
+# (0664/-rw-rw-r--) shows the numeric permissions (0664), meaning the owner (azureuser) and group (azureuser) 
+# have read and write (rw-) access, and others have read-only (r--) access.
+
+# Why 0664 Is a Problem for Private Keys
+# For private keys (such as SSH private keys, TLS/X.509 .key files, or Ansible private key files), use 0600 (-rw-------), or 0400 (-r--------) if you want read-only access for the owner:
+
 
 # Change permissions
 chmod 755 script.sh                 # Numeric
