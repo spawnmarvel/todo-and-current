@@ -2,7 +2,7 @@
 # Logs timestamp and hostname, inspects folder ACLs before and after locking access to Administrators and Local System.
 
 # best to run it on subfolder before it is used.
-$targetPath = "C:\ssl_test2\ssl\2026"
+$targetPath = "C:\op\ssl\2026"
 
 $DateTime = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $HostName = $env:COMPUTERNAME
