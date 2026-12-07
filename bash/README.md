@@ -1832,6 +1832,10 @@ https://appvm02.lima.net:3100/loki/api/v1/status/buildinfo
 
 ```bash
 
+date
+
+timedatectl status
+
 # what is configured?
 
 systemctl is-active systemd-timesyncd chrony
