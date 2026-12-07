@@ -84,6 +84,7 @@
     - [15. B Install zabbix proxy offline](#15-b-install-zabbix-proxy-offline)
     - [15. C Install zabbix-agent2 on zabbix proxy offline](#15-c-install-zabbix-agent2-on-zabbix-proxy-offline)
     - [16. mv vs cp for 2 services and 1 cert (grafana and loki)](#16-mv-vs-cp-for-2-services-and-1-cert-grafana-and-loki)
+    - [17 systemd-timesync or chrony ?](#17-systemd-timesync-or-chrony-)
   - [Troubleshooting](#troubleshooting)
     - [Disk, Big Files, and Journalctl](#disk-big-files-and-journalctl)
     - [Production Server Down](#production-server-down)
@@ -1827,7 +1828,50 @@ https://appvm02.lima.net:3100/loki/api/v1/status/buildinfo
 ```
 
 
+### 17 systemd-timesync or chrony ?
 
+```bash
+
+# what is configured?
+
+systemctl is-active systemd-timesyncd chrony
+inactive
+active
+
+# check it
+chronyc sources -v && chronyc tracking
+
+# # Verification: Look at the S (state) column and Reach column in chronyc sources -v. If all sources show ^? and Reach is 0, chrony is blocked from reaching the configured upstream NTP servers (typically outbound UDP port 123).
+
+# example ntp 
+nc -zvu 10.68.10.10 123
+Connection to 10.68.10.10 123 port [udp/ntp] succeeded!
+
+# Confirmed active daemon and tested NTP reachability
+sudo chronyd -Q 'server 10.68.10.10 iburst'
+
+# Disabled unreachable public pools
+sudo sed -i 's/^pool /#pool /g' /etc/chrony/sources.d/ubuntu-ntp-pools.sources
+
+# Added the internal NTP server: Created a drop-in source file pointing to 10.68.10.10
+echo "server 10.68.10.10 iburst prefer" | sudo tee /etc/chrony/sources.d/internal-ntp.sources
+
+
+# Allowed stepping large offsets at any time: Overrode makestep 1 3 via /etc/chrony/conf.d/ so chrony always jumps a multi-minute boot offset:
+echo "makestep 1.0 -1" | sudo tee /etc/chrony/conf.d/99-makestep.conf
+
+# Restarted, stepped, and verified: Reloaded chrony, jumped the clock immediately, and confirmed ^* and System clock synchronized: yes
+
+sudo systemctl restart chrony && sudo chronyc makestep
+chronyc sources -v && timedatectl status
+
+```
+
+chrony has two ways to fix a clock that is off: slewing (gradually speeding up or slowing down the clock by tiny fractions of a second so running apps don't notice) and stepping (instantly jumping the clock forward or backward to the exact time).
+
+Why slewing fails on a 5-minute offset: Slewing is safe for small millisecond drifts, but correcting a 300-second (5-minute) gap by slewing takes roughly 7 days.
+
+That is what we fix in 99-makestep.conf
 
 ## Troubleshooting
 
