@@ -469,6 +469,8 @@ Access: (0664/-rw-rw-r--)  Uid: ( 1000/azureuser)   Gid: ( 1000/azureuser)
 # Why 0664 Is a Problem for Private Keys
 # For private keys (such as SSH private keys, TLS/X.509 .key files, or Ansible private key files), use 0600 (-rw-------), or 0400 (-r--------) if you want read-only access for the owner:
 
+# example Access: (0600/-rw-------)  Uid: (    0/    root)   Gid: (    0/    root) is good
+
 
 # Change permissions
 chmod 755 script.sh                 # Numeric
