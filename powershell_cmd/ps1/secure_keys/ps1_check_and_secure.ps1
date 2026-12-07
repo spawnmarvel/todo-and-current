@@ -1,8 +1,17 @@
-# Version: 1.4
-# Logs timestamp and hostname, inspects folder ACLs before and after locking access to Administrators and Local System.
+# Version: 1.5
+# Secure a folder for private keys.
+# - Logs timestamp and hostname
+# - Displays ACL before and after
+# - Removes inherited and explicit permissions
+# - Grants access only to Administrators and SYSTEM
+# - Sets owner to BUILTIN\Administrators
+# - Applies recursively to existing files and folders
 
-# best to run it on subfolder before it is used.
-$targetPath = "C:\op\ssl\2026"
+$targetPath = "C:\ssl_test2\ssl\2026"
+
+if (!(Test-Path -LiteralPath $targetPath)) {
+    throw "Folder not found: $targetPath"
+}
 
 $DateTime = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $HostName = $env:COMPUTERNAME
@@ -11,31 +20,46 @@ Write-Host ""
 Write-Host "$DateTime $HostName"
 Write-Host ""
 
-# Inspects current access rules on the target folder
 function Get-Access {
     param (
         [string]$Path = $targetPath
     )
 
-    # Read current ACL and display explicit/inherited access rules
+    Write-Host "ACL for: $Path"
+    Write-Host ""
+
     $acl = Get-Acl -Path $Path
-    $acl.Access | Format-Table -Property IdentityReference, FileSystemRights, AccessControlType, IsInherited, InheritanceFlags, PropagationFlags -AutoSize
-    Write-Host "Get access done."
+
+    $acl.Access |
+    Sort-Object IdentityReference |
+    Format-Table IdentityReference,
+    FileSystemRights,
+    AccessControlType,
+    IsInherited,
+    InheritanceFlags,
+    PropagationFlags -AutoSize
 }
 
-# Disables inheritance, drops inherited rules, sets explicit rules, and applies the ACL
-function Remove-Permissions {
+function Secure-Folder {
     param (
         [string]$Path = $targetPath
     )
 
-    # Read fresh ACL before modifying so the function is self-contained
     $acl = Get-Acl -Path $Path
 
-    # Disable inheritance ($true) and drop inherited rules ($false)
+    # Disable inheritance and remove inherited permissions
     $acl.SetAccessRuleProtection($true, $false)
 
-    # Add explicit rules so administrators and Local System retain access
+    # Remove all existing explicit access rules
+    foreach ($rule in @($acl.Access)) {
+        $null = $acl.RemoveAccessRuleAll($rule)
+    }
+
+    # Set owner to Administrators
+    $admins = New-Object System.Security.Principal.NTAccount("BUILTIN", "Administrators")
+    $acl.SetOwner($admins)
+
+    # Administrators Full Control
     $adminRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
         "BUILTIN\Administrators",
         "FullControl",
@@ -43,6 +67,8 @@ function Remove-Permissions {
         "None",
         "Allow"
     )
+
+    # Local System Full Control
     $systemRule = New-Object System.Security.AccessControl.FileSystemAccessRule(
         "NT AUTHORITY\SYSTEM",
         "FullControl",
@@ -51,14 +77,35 @@ function Remove-Permissions {
         "Allow"
     )
 
-    $acl.AddAccessRule($adminRule)
-    $acl.AddAccessRule($systemRule)
+    # Replace matching rules (avoids duplicates)
+    $acl.SetAccessRule($adminRule)
+    $acl.SetAccessRule($systemRule)
 
-    # Apply the updated ACL to the target folder path
+    # Apply to the target folder
     Set-Acl -Path $Path -AclObject $acl
-    Write-Host "Removed access done."
+
+    # Apply the same ACL recursively
+    Get-ChildItem -LiteralPath $Path -Recurse -Force |
+    ForEach-Object {
+        try {
+            Set-Acl -Path $_.FullName -AclObject $acl
+        }
+        catch {
+            Write-Warning "Failed to update ACL: $($_.FullName)"
+        }
+    }
+
+    Write-Host ""
+    Write-Host "Folder permissions secured."
 }
 
-# Run before, apply lockdown, then verify resulting ACL
+Write-Host "=== BEFORE ==="
 Get-Access
-Remove-Permissions
+
+Write-Host ""
+# run after you have verified
+# Secure-Folder
+
+Write-Host ""
+Write-Host "=== AFTER ==="
+Get-Access
