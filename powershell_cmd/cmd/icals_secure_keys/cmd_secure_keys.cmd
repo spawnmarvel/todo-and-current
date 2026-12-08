@@ -7,7 +7,7 @@
 icacls "C:\op\ssl" /save C:\op\ssl_acl_backup.txt /T
 
 :: If you ever needed to restore it:
-icacls "C:\" /restore C:\op\ssl_acl_backup.txt
+icacls "C:\op" /restore C:\op\ssl_acl_backup.txt
 
 :: Secure folder and files steps
 :: Check current permissions
