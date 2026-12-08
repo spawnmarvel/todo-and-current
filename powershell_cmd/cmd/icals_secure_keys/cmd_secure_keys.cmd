@@ -2,11 +2,12 @@
 :: v.1.0
 
 
-:: Test with RabbitMQ on localhost:
+:: Test with RabbitMQ on localhost, service was running as local system:
+
 :: You can just remove all users from C:\op\ssl except:
 :: 1. Disable inheritance on C:\op\ssl > Convert inherited permissions into explicit permissions on this object > Remove the entries you do not want—is clean and safe.
-:: 2. SYSTEM
-:: 3. Administrators (HOSTNAME\Administrators)
+:: 2. Keep SYSTEM
+:: 3. Keep Administrators (HOSTNAME\Administrators)
 :: 4. I restarted rabbitmq and it runs fine like this
 :: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files
 :: 
