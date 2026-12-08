@@ -4,12 +4,15 @@
 
 :: Test with RabbitMQ on localhost:
 :: You can just remove all users from C:\op\ssl except:
-:: 1: Disable inheritance on C:\op\ssl > Convert inherited permissions into explicit permissions on this object > Remove the entries you do not want—is clean and safe.
+:: 1. Disable inheritance on C:\op\ssl > Convert inherited permissions into explicit permissions on this object > Remove the entries you do not want—is clean and safe.
 :: 2. SYSTEM
 :: 3. Administrators (HOSTNAME\Administrators)
 :: 4. I restarted rabbitmq and it runs fine like this
 :: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files
-
+:: 
+:: If you create a 2027 folder (such as C:\op\ssl\2027) inside C:\op\ssl, 
+:: it automatically inherits the SYSTEM and Administrators FullControl rules (ContainerInherit,ObjectInherit) 
+:: and keeps Authenticated Users and Users out.
 
 :: Commands if you must
 :: Run all commands from an elevated Command Prompt (Run as Administrator).
