@@ -7,7 +7,7 @@
 :: 1. SYSTEM
 :: 2. Administrators (HOSTNAME\Administrators)
 :: 3. I restarted rabbitmq and it runs fine like this
-:: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files:
+:: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files
 
 
 :: Commands if you must
