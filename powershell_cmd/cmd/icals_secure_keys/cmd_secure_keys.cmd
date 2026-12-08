@@ -1,6 +1,16 @@
 
 :: v.1.0
 
+
+:: Test with RabbitMQ on localhost:
+:: You can just remove all users except:
+:: 1. SYSTEM
+:: 2. Administrators (HOSTNAME\Administrators)
+:: 3. I restarted rabbitmq and it runs fine like this
+:: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files:
+
+
+:: Commands if you must
 :: Run all commands from an elevated Command Prompt (Run as Administrator).
 
 :: Backup ACL
