@@ -4,9 +4,10 @@
 
 :: Test with RabbitMQ on localhost:
 :: You can just remove all users from C:\op\ssl except:
-:: 1. SYSTEM
-:: 2. Administrators (HOSTNAME\Administrators)
-:: 3. I restarted rabbitmq and it runs fine like this
+:: 1: Disable inheritance > Convert inherited permissions into explicit permissions on this object > Remove the entries you do not want—is clean and safe.
+:: 2. SYSTEM
+:: 3. Administrators (HOSTNAME\Administrators)
+:: 4. I restarted rabbitmq and it runs fine like this
 :: From an NTFS permissions perspective, that is a good configuration for protecting the directory that stores your private key files
 
 
