@@ -3,7 +3,7 @@
 
 
 :: Test with RabbitMQ on localhost:
-:: You can just remove all users except:
+:: You can just remove all users from C:\op\ssl except:
 :: 1. SYSTEM
 :: 2. Administrators (HOSTNAME\Administrators)
 :: 3. I restarted rabbitmq and it runs fine like this
